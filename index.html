@@ -450,6 +450,103 @@ img { -webkit-user-drag: none; user-select: none; }
   animation: haloPulse 2.2s ease-in-out infinite; }
 @keyframes twinkle { 0%,100% { opacity: .45; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
 @keyframes haloPulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+
+/* ── Lv.9 최종 진화 일러스트 + 황금 오라 ── */
+.pet-fig.evo { isolation: isolate; }
+.pet-fig.evo::before { content: ""; position: absolute; inset: -18%; border-radius: 50%; pointer-events: none; z-index: -1;
+  background: radial-gradient(circle at 50% 48%, rgba(255,244,180,.88) 0%, rgba(255,208,70,.58) 38%, rgba(255,160,40,.2) 60%, rgba(255,160,40,0) 74%);
+  animation: evoGlow 2.4s ease-in-out infinite; }
+.pet-fig.evo::after { content: ""; position: absolute; inset: -14%; border-radius: 50%; pointer-events: none; z-index: 2;
+  background:
+    radial-gradient(circle at 14% 26%, #FFF6B0 0 4%, transparent 5%),
+    radial-gradient(circle at 88% 20%, #FFE066 0 3.5%, transparent 4.5%),
+    radial-gradient(circle at 92% 72%, #FFF6B0 0 3%, transparent 4%),
+    radial-gradient(circle at 10% 76%, #FFD54F 0 3%, transparent 4%),
+    radial-gradient(circle at 50% 4%, #FFFFFF 0 2.5%, transparent 3.5%);
+  animation: evoTwinkle 1.6s ease-in-out infinite; }
+.pet-fig.evo img { position: relative; z-index: 1; filter: drop-shadow(0 0 5px rgba(255,214,80,.85)) drop-shadow(0 4px 3px rgba(40, 25, 10, .3)); }
+@keyframes evoGlow { 0%,100% { opacity: .6; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes evoTwinkle { 0%,100% { opacity: .35; transform: scale(.92) rotate(0deg); } 50% { opacity: 1; transform: scale(1.06) rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .pet-fig.evo::before, .pet-fig.evo::after { animation: none; } }
+
+/* ── 도감: Lv.9 최종 진화 실루엣 미리보기 / 완성 카드 ── */
+.evo-preview { display: flex; align-items: center; gap: 7px; margin-top: 7px; padding: 6px 8px; border-radius: 12px;
+  background: linear-gradient(90deg, rgba(255,225,130,.34), rgba(190,150,255,.22)); border: 2px dashed rgba(201,138,18,.6); }
+.evo-preview .ep-pic { width: 42px; height: 42px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 10px;
+  background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.88), rgba(255,232,160,.58)); overflow: hidden; }
+.evo-preview .ep-pic img { width: 36px; height: 36px; object-fit: contain; filter: brightness(0) opacity(.55); }
+.evo-preview.done { border-style: solid; border-color: #C98A12; background: linear-gradient(90deg, #FFF3B8, #FFE08A); }
+.evo-preview.done .ep-pic { background: radial-gradient(circle at 50% 45%, #FFFDF2, #FFD666); }
+.evo-preview.done .ep-pic img { filter: drop-shadow(0 0 4px rgba(255,180,40,.85)); }
+.evo-preview .ep-txt { font-size: 12.5px; line-height: 1.3; color: #6B4A00; min-width: 0; flex: 1; }
+.evo-preview.done .ep-txt b { font-size: 14px; color: #7A3B00; }
+.evo-preview .ep-txt .btn { min-height: 34px; padding: 4px 10px; }
+.pet-cell .pc-evo { font-size: 11.5px; color: #B45309; line-height: 1.25; }
+@media (prefers-color-scheme: dark) {
+  .evo-preview { background: linear-gradient(90deg, rgba(74,61,20,.55), rgba(58,40,86,.55)); border-color: #B98A2A; }
+  .evo-preview .ep-pic { background: radial-gradient(circle at 50% 45%, #4A4670, #3A3050); }
+  .evo-preview .ep-txt { color: #FFE08A; }
+  .evo-preview.done { background: linear-gradient(90deg, #4A3D14, #5A3A18); }
+  .evo-preview.done .ep-txt b { color: #FFE9B0; }
+  .evo-preview.done .ep-pic { background: radial-gradient(circle at 50% 45%, #6A5A1C, #4A3D14); }
+  .pet-cell .pc-evo { color: #FFD98A; }
+}
+
+/* ── ✨ 진화했어요! 변신 연출 모달 (화면 가득 황금 빛줄기) ── */
+.modal-back.evo-back { background: radial-gradient(circle at 50% 38%, rgba(84,50,8,.62) 0%, rgba(18,12,36,.9) 72%); overflow: hidden; }
+.modal-back.evo-back::before { content: ""; position: absolute; left: 50%; top: 42%; width: 170vmax; height: 170vmax; transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(from 0deg, rgba(255,232,130,.52) 0deg 5deg, rgba(255,232,130,0) 5deg 15deg);
+  animation: evoRays 14s linear infinite; pointer-events: none; mix-blend-mode: screen; opacity: .82; }
+.modal-back.evo-back::after { content: ""; position: absolute; inset: -20%; pointer-events: none;
+  background: radial-gradient(circle at 50% 42%, rgba(255,246,180,.55) 0%, rgba(255,200,60,.22) 28%, rgba(255,200,60,0) 56%);
+  animation: evoGlow 2.2s ease-in-out infinite; }
+@keyframes evoRays { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+.modal.evo-modal { position: relative; z-index: 1; width: min(440px, 100%); text-align: center; border: 3px solid #C98A12; overflow: hidden;
+  background: linear-gradient(180deg, #FFFDF2 0%, #FFF3C4 48%, #FFE08A 100%); box-shadow: 0 0 0 4px rgba(255,236,150,.65), 0 12px 40px rgba(60,30,0,.45); }
+@media (prefers-color-scheme: dark) { .modal.evo-modal { background: linear-gradient(180deg, #3A3358 0%, #4A3D28 60%, #5A4218 100%); color: #FFF3C4; border-color: #FFD54F; } }
+.evo-modal .evo-sparkles { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.evo-modal .evo-sparkles i { position: absolute; width: 9px; height: 9px; background: #FFF6B0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0; animation: evoSparkle 2.6s ease-in-out infinite; }
+@keyframes evoSparkle { 0% { opacity: 0; transform: translateY(18px) scale(.3) rotate(0deg); } 30% { opacity: 1; } 70% { opacity: .9; } 100% { opacity: 0; transform: translateY(-28px) scale(1.1) rotate(90deg); } }
+.evo-modal .evo-kicker { position: relative; z-index: 1; display: inline-block; margin: 2px auto 2px; padding: 3px 14px; border-radius: 999px;
+  background: linear-gradient(90deg, #FFB300, #FF7A00); color: #FFFBE6; font-size: 15px; letter-spacing: 1px; box-shadow: 0 3px 0 #A85600;
+  animation: evoPopIn .5s cubic-bezier(.2,1.5,.4,1) both; }
+.evo-modal .evo-title { position: relative; z-index: 1; font-size: 30px; line-height: 1.15; margin: 6px 0 2px; color: #7A3B00;
+  text-shadow: 0 2px 0 #FFFDF2, 0 4px 0 rgba(201,138,18,.45); animation: evoPopIn .55s cubic-bezier(.2,1.6,.4,1) .08s both; }
+@media (prefers-color-scheme: dark) { .evo-modal .evo-title { color: #FFE08A; text-shadow: 0 2px 0 #2A1E40; } .evo-modal .evo-caption { color: #FFE9B0; } .evo-modal .evo-caption b { color: #FFB347; } .evo-modal .evo-sub { color: #F0DDA8; } }
+.evo-modal .evo-stage { position: relative; z-index: 1; height: 196px; margin: 4px 0 2px; display: flex; align-items: center; justify-content: center; }
+.evo-modal .evo-halo { position: absolute; left: 50%; top: 50%; width: 170px; height: 170px; margin: -85px 0 0 -85px; border-radius: 50%; z-index: 0;
+  background: radial-gradient(circle, rgba(255,246,180,.95) 0%, rgba(255,208,70,.6) 42%, rgba(255,160,40,0) 72%);
+  animation: evoHalo 2s ease-in-out infinite; }
+@keyframes evoHalo { 0%,100% { transform: scale(.82); opacity: .65; } 50% { transform: scale(1.12); opacity: 1; } }
+.evo-modal .evo-old { position: absolute; left: 50%; top: 50%; width: 128px; height: 128px; margin: -64px 0 0 -64px; z-index: 1;
+  display: flex; align-items: center; justify-content: center; animation: evoOldOut 1.05s ease-in-out forwards; }
+.evo-modal .evo-old img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(.2) brightness(.92) drop-shadow(0 3px 3px rgba(40,25,10,.3)); }
+@keyframes evoOldOut { 0% { opacity: 0; transform: scale(.65); } 18% { opacity: 1; transform: scale(1); } 55% { opacity: 1; transform: scale(1) rotate(-4deg); } 100% { opacity: 0; transform: scale(.25) rotate(18deg); filter: brightness(3); } }
+.evo-modal .evo-arrow { position: absolute; left: 50%; top: 50%; margin: -16px 0 0 -16px; z-index: 2; font-size: 30px; line-height: 1;
+  color: #FF9800; text-shadow: 0 2px 0 #FFFDF2; opacity: 0; animation: evoArrow 1.6s ease .55s forwards; }
+@keyframes evoArrow { 0% { opacity: 0; transform: translateX(-16px) scale(.5); } 30% { opacity: 1; transform: translateX(0) scale(1.1); } 100% { opacity: 0; transform: translateX(14px) scale(.8); } }
+.evo-modal .evo-flash { position: absolute; left: 50%; top: 50%; width: 240px; height: 240px; margin: -120px 0 0 -120px; border-radius: 50%; z-index: 3;
+  background: radial-gradient(circle, #FFFFFF 0%, #FFF6B0 35%, rgba(255,220,90,.75) 55%, rgba(255,220,90,0) 72%); opacity: 0;
+  animation: evoFlash 1.1s ease .9s forwards; pointer-events: none; }
+@keyframes evoFlash { 0% { opacity: 0; transform: scale(.2); } 30% { opacity: 1; transform: scale(1.05); } 100% { opacity: 0; transform: scale(1.6); } }
+.evo-modal .evo-new { position: absolute; left: 50%; top: 50%; width: 176px; height: 176px; margin: -88px 0 0 -88px; z-index: 4; opacity: 0;
+  display: flex; align-items: center; justify-content: center; animation: evoNewIn .85s cubic-bezier(.18, 1.55, .4, 1) 1.12s forwards; }
+.evo-modal .evo-new img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 10px rgba(255,214,70,.95)) drop-shadow(0 5px 4px rgba(40,25,10,.35)); }
+@keyframes evoNewIn { 0% { opacity: 0; transform: scale(.15) rotate(-25deg); } 60% { opacity: 1; transform: scale(1.14) rotate(3deg); } 100% { opacity: 1; transform: scale(1) rotate(0deg); } }
+.evo-modal .evo-caption { position: relative; z-index: 1; font-size: 19px; line-height: 1.35; margin-top: 2px; color: #5A2A00; opacity: 0;
+  animation: evoFadeUp .5s ease 1.85s forwards; }
+.evo-modal .evo-caption b { color: #C9520B; font-size: 21px; }
+.evo-modal .evo-sub { position: relative; z-index: 1; font-size: 14px; line-height: 1.4; color: #7A5A20; margin-top: 5px; opacity: 0;
+  animation: evoFadeUp .5s ease 2.05s forwards; }
+.evo-modal .evo-actions { position: relative; z-index: 1; margin-top: 12px; opacity: 0; animation: evoFadeUp .45s ease 2.15s forwards; }
+@keyframes evoPopIn { 0% { opacity: 0; transform: scale(.4) translateY(10px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes evoFadeUp { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .modal-back.evo-back::before, .modal-back.evo-back::after, .evo-modal .evo-halo, .evo-modal .evo-sparkles i { animation: none; }
+  .evo-modal .evo-old, .evo-modal .evo-arrow, .evo-modal .evo-flash { display: none; }
+  .evo-modal .evo-new, .evo-modal .evo-kicker, .evo-modal .evo-title, .evo-modal .evo-caption, .evo-modal .evo-sub, .evo-modal .evo-actions { opacity: 1; animation: none; transform: none; }
+}
 .hero-fig { display: inline-block; object-fit: contain; filter: drop-shadow(0 4px 3px rgba(40, 25, 10, .3)); }
 .food-img { object-fit: contain; }
 .furn-img { object-fit: contain; filter: drop-shadow(0 3px 2px rgba(40, 25, 10, .22)); }
@@ -969,9 +1066,10 @@ main#app { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: 
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3600);
   }
-  function openModal(html) { modalHTML = html; renderModal(); }
-  function closeModal() { modalHTML = ''; renderModal(); if (winCloseCb) { const cb = winCloseCb; winCloseCb = null; cb(); } }
-  function renderModal() { const m = $('#modal'); m.innerHTML = modalHTML ? '<div class="modal-back"><div class="modal">' + modalHTML + '</div></div>' : ''; }
+  let modalSkin = '';
+  function openModal(html, skin) { modalHTML = html; modalSkin = skin || ''; renderModal(); }
+  function closeModal() { modalHTML = ''; modalSkin = ''; renderModal(); if (winCloseCb) { const cb = winCloseCb; winCloseCb = null; cb(); } }
+  function renderModal() { const m = $('#modal'); m.innerHTML = modalHTML ? '<div class="modal-back' + (modalSkin === 'evo' ? ' evo-back' : '') + '"><div class="modal' + (modalSkin === 'evo' ? ' evo-modal' : '') + '">' + modalHTML + '</div></div>' : ''; }
 
   function speak(text) {
     if (!('speechSynthesis' in window)) return;
@@ -993,7 +1091,7 @@ main#app { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: 
   try { const sv = localStorage.getItem(SFX_KEY); if (sv === '0' || sv === 'off') sfxOn = false; } catch (e) { /* 저장소를 못 읽으면 기본 켜짐 */ }
   let sfxAC = null, sfxMaster = null, sfxComp = null, sfxNoise = null;
   const sfxCounts = {}, sfxLog = [], sfxLastAt = {};
-  const SFX_GAP = { jump: 110, swing: 90, hit: 70, crit: 110, special: 320, collect: 140, win: 900, mobWin: 600, levelUp: 600, reward: 220, hurt: 220, rest: 500, ui: 45 };
+  const SFX_GAP = { jump: 110, swing: 90, hit: 70, crit: 110, special: 320, collect: 140, win: 900, mobWin: 600, levelUp: 600, reward: 220, hurt: 220, rest: 500, evolve: 3500, ui: 45 };
 
   function sfxCtx() {
     if (sfxAC) return sfxAC;
@@ -1114,6 +1212,20 @@ main#app { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: 
         sfxTone(c, t + i * 0.11, { type: 'sine', f: f, dur: 0.85, v: 0.055, at: 0.09 });
       });
     },
+    evolve: function (c, t) {
+      // 마법 상승 아르페지오 → 변신 반짝 → 웅장한 팡파레
+      [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5].forEach(function (f, i) {
+        sfxTone(c, t + i * 0.07, { type: i % 2 ? 'sine' : 'triangle', f: f, dur: 0.18, v: 0.09 });
+      });
+      sfxTone(c, t + 0.62, { type: 'sine', f: 1568, f2: 2637, dur: 0.5, v: 0.08 });
+      sfxNoiseBurst(c, t + 0.62, { type: 'highpass', f: 5200, dur: 0.55, v: 0.05, q: 0.7 });
+      var chord = [[523.25, 0.95], [659.25, 0.95], [783.99, 0.95], [1046.5, 0.95], [1318.5, 1.08], [1568, 1.2], [2093, 1.45]];
+      chord.forEach(function (p, i) {
+        sfxTone(c, t + p[1], { type: i < 2 ? 'triangle' : 'sine', f: p[0], dur: i === chord.length - 1 ? 0.85 : 0.5, v: 0.095 });
+      });
+      sfxTone(c, t + 1.45, { type: 'triangle', f: 523.25, dur: 0.8, v: 0.07 });
+      sfxNoiseBurst(c, t + 1.0, { type: 'highpass', f: 6000, dur: 0.6, v: 0.04, q: 0.7 });
+    },
     ui: function (c, t) {
       sfxTone(c, t, { type: 'triangle', f: 720, f2: 880, dur: 0.055, v: 0.045, at: 0.006 });
     }
@@ -1188,12 +1300,59 @@ main#app { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: 
     return `<img class="hero-fig" src="assets/img/hero.webp" width="${s}" height="${Math.round(s * 1.12)}" alt="" draggable="false">`;
   }
 
-  function petSVG(key, size, stage) {
+  // ── Lv.9 최종 진화 일러스트·연출 데이터(프론트 전용 — API 응답 크기 0 증가) ──
+  const PET_EVO = {
+    baby_bird: { name: '황금 불사조', emoji: '🔥', hint: '불꽃 날개를 펼칠 새?', desc: '황금 불꽃 날개와 불사조 왕관으로 다시 태어났어요!' },
+    baby_trex: { name: '드래곤 티라노', emoji: '🦖', hint: '황금 뿔이 돋을 공룡?', desc: '황금 뿔과 불꽃 날개를 얻은 공룡 드래곤이 되었어요!' },
+    dolphin: { name: '오션 가디언', emoji: '🌊', hint: '바다를 지키는 전설?', desc: '빛나는 산호 지느러미와 바다 물결로 바다를 지켜요!' },
+    baby_bear: { name: '빙결 킹베어', emoji: '❄️', hint: '얼음 왕관을 쓸 곰?', desc: '얼음 왕관과 서리 갑옷을 입은 설원의 왕이 되었어요!' },
+    turtle: { name: '수호 현무', emoji: '🛡️', hint: '구름을 타는 신비한 거북?', desc: '빛나는 수정 등껍질과 구름 오라로 모두를 지켜요!' },
+    frog: { name: '황금 개구리 기사', emoji: '👑', hint: '왕관을 쓴 연못의 영웅?', desc: '황금 왕관과 거품 망토, 반짝 검을 든 명예로운 기사예요!' },
+    axolotl: { name: '아쿠아 엠퍼러', emoji: '✨', hint: '금빛 아가미의 물의 황제?', desc: '화려한 금빛 아가미와 물의 갑옷으로 물의 황제가 되었어요!' },
+    cat: { name: '달빛 팬서', emoji: '🌙', hint: '달빛 아래 나타날 표범?', desc: '별빛 꼬리와 달빛 망토를 두른 신비한 팬서예요!' },
+    rabbit: { name: '썬더 래빗', emoji: '⚡', hint: '번개 귀의 질풍 토끼?', desc: '번개 귀와 멋진 스카프로 바람보다 빠르게 달려요!' },
+    hamster: { name: '황금 씨앗왕 햄스터', emoji: '🌻', hint: '황금 씨앗을 다스릴 왕?', desc: '해바라기 왕관과 황금 지팡이로 풍년을 불러요!' },
+    lizard: { name: '크리스털 드래곤', emoji: '💎', hint: '보석 비늘로 변할 도마뱀?', desc: '무지개 보석 비늘과 수정 날개를 얻은 드래곤이 되었어요!' },
+    slime: { name: '스타라이트 슬라임', emoji: '🌈', hint: '무지개 별빛 젤리?', desc: '은하수를 품은 무지개 젤리 왕이 되었어요!' },
+    slime_rabbit: { name: '블로섬 슬라임 래빗', emoji: '🌸', hint: '꽃잎 젤리 토끼?', desc: '벚꽃 왕관과 꽃잎 망토의 젤리 공주님이 되었어요!' },
+    slime_cat: { name: '골든 슬라임 팬서', emoji: '🌟', hint: '황금빛 젤리 고양이?', desc: '황금빛 젤리 몸과 해님 왕관으로 반짝반짝 빛나요!' },
+    slime_frog: { name: '로터스 슬라임 로드', emoji: '🪷', hint: '연꽃을 피울 개구리?', desc: '핑크 연꽃 왕관과 연꽃 지팡이의 젤리 대장이 되었어요!' },
+    slime_dragon: { name: '코스믹 슬라임 드래곤', emoji: '🌌', hint: '은하수를 품은 전설의 용?', desc: '별과 은하수를 품은 전설의 우주 드래곤이 되었어요!' },
+  };
+  // 진화 일러스트가 없는 펫은 여기에 key를 넣으면 기존 그림 + 황금 오라로 안전 폴백(현재 16/16 모두 보유)
+  const PET_EVO_NO_IMG = {};
+  function evoInfo(key) { return (PET_EVO[key] && !PET_EVO_NO_IMG[key]) ? PET_EVO[key] : null; }
+  function evoFinalLevel() { return (K && K.pet_curve && K.pet_curve.stage_levels && K.pet_curve.stage_levels[1]) || 9; }
+  function petImgSrc(key, stage) {
+    const st = Math.max(1, Math.min(3, stage || 1));
+    return (st >= 3 && evoInfo(key)) ? ('assets/img/pets_evo/' + key + '.webp') : ('assets/img/pets/' + key + '.webp');
+  }
+  function petSVG(key, size, stage, opts) {
     const s = size || 84; const st = Math.max(1, Math.min(3, stage || 1));
     const sp = (K && K.pet_catalog ? K.pet_catalog : []).find(p => p.key === key);
-    const nm = sp ? sp.name : key;
-    return `<span class="pet-fig st${st}" style="width:${s}px;height:${s}px"><img src="assets/img/pets/${esc(key)}.webp" alt="${esc(nm)}" draggable="false" loading="lazy"></span>`;
+    const ev = (st >= 3) ? evoInfo(key) : null;
+    const nm = ev ? ev.name : (sp ? sp.name : key);
+    const base = 'assets/img/pets/' + esc(key) + '.webp';
+    const src = ev ? ('assets/img/pets_evo/' + esc(key) + '.webp') : base;
+    const dot = ev ? ' data-evo-base="' + base + '"' : '';
+    const lazy = (opts && opts.eager) ? '' : ' loading="lazy"';
+    return `<span class="pet-fig st${st}${ev ? ' evo' : ''}" style="width:${s}px;height:${s}px"><img src="${src}"${dot} alt="${esc(nm)}" draggable="false"${lazy}></span>`;
   }
+  // 진화 일러스트가 없거나 로드에 실패하면 기존 펫 그림 + 황금 오라로 안전 폴백(깨진 이미지 0건)
+  document.addEventListener('error', function (e) {
+    const t = e.target;
+    if (t && t.tagName === 'IMG') {
+      const src = t.getAttribute('src') || '';
+      let b = (t.dataset && t.dataset.evoBase) || '';
+      if (!b && src.indexOf('assets/img/pets_evo/') >= 0) b = src.replace('assets/img/pets_evo/', 'assets/img/pets/');
+      if (b && src !== b) {
+        t.removeAttribute('data-evo-base'); t.src = b;
+        const f = t.closest ? t.closest('.pet-fig') : null; if (f) f.classList.add('evo-fallback');
+      }
+    }
+  }, true);
+  function josaGa(word) { const w = String(word || '').trim(); const c = w.charCodeAt(w.length - 1); if (c < 0xAC00 || c > 0xD7A3) return '가'; return ((c - 0xAC00) % 28) ? '이' : '가'; }
+  function josaRo(word) { const w = String(word || '').trim(); const c = w.charCodeAt(w.length - 1); if (c < 0xAC00 || c > 0xD7A3) return '로'; return ((c - 0xAC00) % 28) ? '으로' : '로'; }
 
   // ── 스프라이트 시트(파일 수를 줄이려 아이템·요리·가구·작물을 한 장에 합쳐 두었다) ──
   const SPR_SHEETS = {
@@ -1427,7 +1586,7 @@ main#app { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: 
     const menu = [
       ['map', '모험 지도', 'map'],
       ['img:assets/img/ui/egg_normal.webp', '알 둥지', 'nest'],
-      [pet ? 'img:assets/img/pets/' + pet.key + '.webp' : 'pet', '펫 친구들', 'pets'],
+      [pet ? 'img:' + petImgSrc(pet.key, pet.stage) : 'pet', '펫 친구들', 'pets'],
       ['gamedex', '게임 도감', 'gamedex'],
       ['cook', '요리 만들기', 'cook'], ['farm', '농장', 'farm'],
       ['craft', '아이템 제작', 'craft'], ['armory', '무기 제작소', 'armory'],
@@ -1442,7 +1601,7 @@ main#app { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: 
         </div>
         <div class="who">
           <div class="hi"><b>${esc(pl.name || '모험가')}</b>님, 안녕!</div>
-          <div class="pet-line partner">${party.length ? party.map(function (p) { return `<b>${esc(p.name)}</b> · ${esc(p.growth_label)}`; }).join('  /  ') : '아직 파트너 펫이 없어요'}</div>
+          <div class="pet-line partner">${party.length ? party.map(function (p) { return `<b>${esc(p.name)}</b> · ${esc((p.stage >= 3 && PET_EVO[p.key]) ? ('✨ ' + PET_EVO[p.key].name) : p.growth_label)}`; }).join('  /  ') : '아직 파트너 펫이 없어요'}</div>
           <div class="pet-line">${eq ? `무기 <b>${esc(eq.name)}</b> · ` : ''}별빛 ${won(pl.starlight || 0)} · 가방 ${Object.keys(K.inventory).length}가지 · 요리 ${(K.game_dex.dish || []).length}가지 발견</div>
         </div>
       </div>
@@ -2572,10 +2731,16 @@ main#app { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: 
     const worldKey = W.key;
     wTimer(async function () {
       try {
+        const prevK = K;
         const j = await apiPost('game/battle/win', { world: worldKey });
         K = j.state; renderTop();
         if (j.leveled) { toast(`레벨 업! Lv.${K.player.level}이(가) 되었어요!`); setTimeout(function () { sfx('levelUp'); }, 300); }
         openWinModal(j, worldKey);
+        const evos = evolvedFrom(prevK, K);
+        if (evos.length) {
+          const oldCb = winCloseCb;
+          winCloseCb = function () { if (oldCb) oldCb(); openEvoModal(evos[0].key, evos[0].name); evos.forEach(function (x) { markEvoSeen(x.key); }); };
+        }
       } catch (err) {
         toast(err.message || '보상을 받지 못했어요. 다시 해 볼까요?');
         if (view.name === 'world') startWorld(worldKey);
@@ -3429,7 +3594,7 @@ main#app { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: 
     const ownedByKey = {}; K.pets.forEach(p => { ownedByKey[p.key] = p; });
     const pct = pet.exp_step ? Math.min(100, Math.round(pet.exp_in / pet.exp_step * 100)) : 100;
     const dishes = feedables();
-    const pc = K.pet_curve || { stage_levels: [5, 10], exp_steps: [] };
+    const pc = K.pet_curve || { stage_levels: [4, 9], exp_steps: [] };
     const slotBtn = (p) => {
       const b = [];
       if (p.slot === 1) {
@@ -3454,7 +3619,7 @@ main#app { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: 
       <div class="pet-hero">
         <div class="pet-stage">${petSVG(pet.key, 116, pet.stage)}</div>
         <div class="grow">
-          <div class="card-title" style="margin-bottom:2px">${esc(pet.name)} <span class="badge gold">${esc(pet.growth_label)}</span> <span class="badge blue">1번 친구</span></div>
+          <div class="card-title" style="margin-bottom:2px">${esc(pet.name)} <span class="badge gold">${pet.stage >= 3 ? '✨ 최종 진화' : esc(pet.growth_label)}</span> <span class="badge blue">1번 친구</span></div>
           <div class="sub">${esc(pet.stage_name)} · ${esc(sp.name || '')} 친구 · 펫 Lv.${pet.level}</div>
           <div class="intim-row"><span class="tiny">친밀도</span><div class="intim-bar"><i style="width:${pet.intimacy}%"></i></div><span class="tiny">${pet.intimacy}/100</span></div>
           <div class="row mt8" style="gap:6px"><div class="grow"><div class="expbar" style="height:12px"><i style="width:${pct}%"></i></div></div><span class="tiny">성장 경험치 ${pet.exp_in}/${pet.exp_step || 0}</span></div>
@@ -3472,6 +3637,9 @@ main#app { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: 
         <span class="stat-chip">체력 <b>${pet.battle.hp}</b></span>
       </div>
       <p class="note mt8"><b>${esc(pet.attack_name)}</b> — ${esc(pet.attack_desc)} <b>${esc(pet.passive_name)}</b> — ${esc(pet.passive_desc)} (${esc(pet.ability_name)}: ${esc(pet.ability_desc)})</p>
+      ${pet.stage >= 3
+        ? `<button class="btn gold wide mt8" data-act="evo-replay" data-key="${esc(pet.key)}" data-name="${esc(pet.name)}">✨ ${esc(pet.stage_name)} 진화 모습 다시 보기</button>`
+        : (PET_EVO[pet.key] ? `<div class="evo-preview mt8"><div class="ep-pic"><img src="assets/img/pets_evo/${esc(pet.key)}.webp" data-evo-base="assets/img/pets/${esc(pet.key)}.webp" alt="Lv.${evoFinalLevel()} 최종 진화 실루엣" loading="lazy"></div><div class="ep-txt"><b>Lv.${evoFinalLevel()} 최종 진화: ???</b><br>${esc(PET_EVO[pet.key].emoji)} ${esc(PET_EVO[pet.key].hint)}</div></div>` : '')}
       <div class="pet-actions mt12">
         <button class="btn primary" data-act="pet-act" data-kind="pet">쓰다듬기</button>
         <button class="btn sky" data-act="pet-act" data-kind="play">놀아주기</button>
@@ -3505,10 +3673,18 @@ main#app { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: 
         ${K.pet_catalog.map(sp => {
           const own = ownedByKey[sp.key];
           const found = !!own || K.pet_dex.includes(sp.key);
+          const ev = PET_EVO[sp.key] || null;
+          const isFinal = !!(own && (own.stage || 1) >= 3 && ev);
+          const evoHint = ev ? `<div class="evo-preview ${isFinal ? 'done' : ''}">
+              <div class="ep-pic"><img src="assets/img/pets_evo/${esc(sp.key)}.webp" data-evo-base="assets/img/pets/${esc(sp.key)}.webp" alt="Lv.${evoFinalLevel()} 최종 진화 ${isFinal ? esc(ev.name) : '실루엣'}" loading="lazy"></div>
+              <div class="ep-txt">${isFinal
+                ? `<b>✨ 최종 진화: ${esc(ev.emoji)} ${esc(ev.name)}</b><br><button class="btn gold small mt8" data-act="evo-replay" data-key="${esc(sp.key)}" data-name="${esc(own.name)}">진화 모습 다시 보기</button>`
+                : `<b>Lv.${evoFinalLevel()} 최종 진화: ???</b><br>${esc(ev.emoji)} ${esc(ev.hint)}`}</div>
+            </div>` : '';
           return `<div class="dex-pet-card ${found ? '' : 'unknown'}">
-            <div class="dpc-pic">${found ? petSVG(sp.key, 80, own ? own.stage : 1) : `<span class="pet-fig" style="width:78px;height:78px"><img class="pc-sil" src="assets/img/pets/${sp.key}.webp" alt="???"></span>`}</div>
+            <div class="dpc-pic">${isFinal ? petSVG(sp.key, 80, 3) : (found ? petSVG(sp.key, 80, own ? own.stage : 1) : `<span class="pet-fig" style="width:78px;height:78px"><img class="pc-sil" src="assets/img/pets/${sp.key}.webp" alt="???"></span>`)}</div>
             <div class="dpc-body">
-              <div class="dpc-name">${found ? esc(sp.name) : '???'} ${own ? `<span class="badge gold">${esc(own.growth_label)}</span>` : (found ? badge('도감 발견', 'blue') : '')}</div>
+              <div class="dpc-name">${found ? esc(sp.name) : '???'} ${isFinal ? `<span class="badge gold">✨ 최종 진화</span>` : (own ? `<span class="badge gold">${esc(own.growth_label)}</span>` : (found ? badge('도감 발견', 'blue') : ''))}</div>
               ${found
                 ? `<div class="dpc-line"><b>고유 공격</b> ${esc(sp.attack_name)} — ${esc(sp.attack_desc)}</div>
                    <div class="dpc-line"><b>특성</b> ${esc(sp.passive_name)} — ${esc(sp.passive_desc)}</div>
@@ -3516,12 +3692,72 @@ main#app { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: 
                    ${own ? `<div class="dpc-line">성장 단계 <b>${esc(own.growth_label)}</b> (${esc(own.stage_name)}) · 친밀도 <b>${own.intimacy}/100</b> · 공격력 ${own.battle.atk} · ${own.battle.interval}초 · 연타 ${own.battle.hits}발 · 체력 ${own.battle.hp}</div>` : `<div class="dpc-line">${esc(sp.hint)}</div>`}
                    ${own ? `<div class="dpc-act">${slotBtn(own)}</div>` : ''}`
                 : `<div class="dpc-line">${esc(sp.hint)}</div>`}
+              ${evoHint}
             </div>
           </div>`;
         }).join('')}
       </div>
-      <p class="note mt8">성장 단계: 아기 → 어린이(펫 Lv.${pc.stage_levels[0]}) → 멋진 성장(펫 Lv.${pc.stage_levels[1]}). 레벨이 오를수록 필요한 경험치가 커져서 며칠 꾸준히 함께 놀고 싸워야 쑥쑥 자라요! 알을 부화시키고 함께 놀아주면 친밀도가 올라요. 모든 친구는 동물과 슬라임이 어우러진 귀여운 가상 생명체예요.</p>
+      <p class="note mt8">성장 단계: 아기 → 어린이(펫 Lv.${pc.stage_levels[0]}) → 최종 진화(펫 Lv.${pc.stage_levels[1]}). 펫 Lv.${pc.stage_levels[1]}이 되면 전용 최종 진화 일러스트로 짠! 하고 변신해요! 레벨이 오를수록 필요한 경험치가 커져서 며칠 꾸준히 함께 놀고 싸워야 쑥쑥 자라요! 알을 부화시키고 함께 놀아주면 친밀도가 올라요. 모든 친구는 동물과 슬라임이 어우러진 귀여운 가상 생명체예요.</p>
     </div>`;
+  }
+
+  // ───────────────────────── Lv.9 최종 진화 연출 ─────────────────────────
+  function evoSparkleHtml() {
+    const pts = [[8,12,0],[22,6,.4],[34,18,.9],[46,4,1.3],[58,14,.2],[70,8,.7],[82,16,1.1],[90,30,.5],[12,42,1.5],[88,52,.3],[16,68,1.0],[84,74,1.6],[30,80,.6],[68,84,1.2]];
+    return pts.map(function (p) { return `<i style="left:${p[0]}%;top:${p[1]}%;animation-delay:${p[2]}s"></i>`; }).join('');
+  }
+  function openEvoModal(key, petName, opts) {
+    const ev = evoInfo(key) || PET_EVO[key] || null;
+    const sp = petInfo(key) || {};
+    const title = ev ? ev.name : ((sp.stage_names && sp.stage_names[2]) || sp.name || key);
+    const emoji = ev ? ev.emoji : '✨';
+    const desc = ev ? ev.desc : '새로운 멋진 모습으로 진화했어요!';
+    const nm = petName || sp.name || key;
+    const kicker = (opts && opts.replay) ? '진화한 모습 다시 보기' : ('Lv.' + evoFinalLevel() + ' 최종 진화!');
+    const tEl = $('#toast'); if (tEl) tEl.classList.remove('show');
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    openModal(`<div class="evo-sparkles" aria-hidden="true">${evoSparkleHtml()}</div>
+      <div class="evo-kicker">✨ ${esc(kicker)} ✨</div>
+      <h2 class="evo-title">진화했어요!</h2>
+      <div class="evo-stage" role="img" aria-label="${esc(nm)}${josaGa(nm)} 멋진 ${esc(title)}${josaRo(title)} 진화하는 모습">
+        <span class="evo-halo" aria-hidden="true"></span>
+        <span class="evo-old" aria-hidden="true"><img src="assets/img/pets/${esc(key)}.webp" alt="" draggable="false"></span>
+        <span class="evo-arrow" aria-hidden="true">➜</span>
+        <span class="evo-flash" aria-hidden="true"></span>
+        <span class="evo-new"><img src="assets/img/pets_evo/${esc(key)}.webp" data-evo-base="assets/img/pets/${esc(key)}.webp" alt="${esc(title)}" draggable="false"></span>
+      </div>
+      <p class="evo-caption">축하해요! <b>${esc(nm)}</b>${josaGa(nm)} 멋진 <b>[${emoji} ${esc(title)}]</b>${josaRo(title)} 진화했어요!</p>
+      <p class="evo-sub">${esc(desc)}</p>
+      <div class="evo-actions"><button class="btn primary wide" data-act="close-modal">멋져! 신난다!</button></div>`, 'evo');
+    sfx('evolve');
+    if (window.setTimeout) { setTimeout(function () { sfx('win'); }, 1050); }
+  }
+  function evolvedFrom(prevK, nextK) {
+    if (!prevK || !nextK || !nextK.pets) return [];
+    const before = {};
+    (prevK.pets || []).forEach(function (p) { before[p.id] = p.stage || 1; });
+    return nextK.pets.filter(function (p) { return (p.stage || 1) >= 3 && (before[p.id] || 1) < 3; });
+  }
+  function markEvoSeen(key) { try { localStorage.setItem('foodstory_evo_seen_' + key, '1'); } catch (e) { /* 저장소를 못 쓰면 이번 화면에서만 */ } }
+  function celebrateEvolutions(prevK, nextK, opts) {
+    const list = evolvedFrom(prevK, nextK);
+    if (!list.length) return false;
+    const p = list[0];
+    openEvoModal(p.key, p.name, opts);
+    list.forEach(function (x) { markEvoSeen(x.key); });
+    return true;
+  }
+  function maybeShowUnseenEvolution() {
+    if (!K || !K.player || !K.player.setup_done || !K.pets) return false;
+    for (let i = 0; i < K.pets.length; i++) {
+      const p = K.pets[i];
+      if ((p.stage || 1) >= 3 && PET_EVO[p.key]) {
+        let flag = '';
+        try { flag = localStorage.getItem('foodstory_evo_seen_' + p.key) || ''; } catch (e) { /* 저장소를 못 읽으면 */ }
+        if (flag !== '1') { openEvoModal(p.key, p.name); markEvoSeen(p.key); return true; }
+      }
+    }
+    return false;
   }
 
   // ───────────────────────── 알 둥지 (부화장) ─────────────────────────
@@ -3595,10 +3831,15 @@ main#app { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: 
         <div class="mc-body"><div class="mc-name">${esc(r.name)} ${has('recipe', r.key) ? badge('레시피 획득', 'green') : badge('레시피 잠김', 'gray')}</div>
         <div class="ing-list">${r.ingredients.map(i => `<span class="ing">${esc(i.name)} × ${i.qty}</span>`).join('')}</div></div></div>`).join('')}</div>`;
     } else if (tab === 'pet') {
+      const myPets = {}; (K.pets || []).forEach(function (p) { myPets[p.key] = p; });
       body = `<div class="pet-grid">${K.pet_catalog.map(p => {
         const found = (dex.pet || []).includes(p.key);
-        return `<div class="pet-cell ${found ? '' : 'unknown'}"><div style="${found ? '' : 'filter:grayscale(1) brightness(.4);opacity:.35'}">${petSVG(p.key, 60, 1)}</div>
-          <span class="pc-name">${found ? esc(p.name) : '???'}</span><span class="pc-sub">${found ? esc(p.ability_name) : esc(p.hint)}</span></div>`;
+        const own = myPets[p.key];
+        const st = own ? (own.stage || 1) : 1;
+        const ev = PET_EVO[p.key];
+        const evoTag = found ? ((st >= 3 && ev) ? ('✨ ' + esc(ev.name)) : ('Lv.' + evoFinalLevel() + ' 진화: ???')) : '';
+        return `<div class="pet-cell ${found ? '' : 'unknown'}"><div style="${found ? '' : 'filter:grayscale(1) brightness(.4);opacity:.35'}">${petSVG(p.key, 60, st)}</div>
+          <span class="pc-name">${found ? esc(p.name) : '???'}</span><span class="pc-sub">${found ? esc(p.ability_name) : esc(p.hint)}</span>${evoTag ? `<span class="pc-evo">${evoTag}</span>` : ''}</div>`;
       }).join('')}</div>`;
     } else if (tab === 'item') {
       body = `<div class="dex-grid">${K.craft.map(c => {
@@ -3700,9 +3941,13 @@ main#app { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: 
         K = j.state; toast(j.message); render(); return;
       }
       if (act === 'pet-act') {
+        const prevK = K;
         const j = await apiPost('game/pet/interact', { action: el.dataset.kind });
-        K = j.state; toast(j.message); render(); return;
+        K = j.state; toast(j.message); render();
+        if (j.evolved) celebrateEvolutions(prevK, K);
+        return;
       }
+      if (act === 'evo-replay') { openEvoModal(el.dataset.key, el.dataset.name || '', { replay: true }); return; }
       if (act === 'dex-tab') { view.dexTab = el.dataset.key; render(); return; }
       if (act === 'subdex-tab') { view.subTab = el.dataset.key; if (view.dexTab !== 'subdex') view.dexTab = 'subdex'; render(); return; }
       // ── 아이: 탐험·악당전·농장·알 둥지·마이홈·펫 먹이
@@ -3782,8 +4027,11 @@ main#app { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: 
       }
       if (act === 'pet-feed-open') { openPetFeedModal(); return; }
       if (act === 'pet-feed') {
+        const prevK = K;
         const j = await apiPost('game/pet/interact', { action: 'feed_food', item_key: el.dataset.key });
-        K = j.state; closeModal(); toast(j.message); render(); return;
+        K = j.state; closeModal(); toast(j.message); render();
+        if (j.evolved) celebrateEvolutions(prevK, K);
+        return;
       }
       // ── 저장 데이터 초기화 (2단계 확인)
       if (act === 'reset-save') {
@@ -3868,10 +4116,11 @@ main#app { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: 
       return;
     }
     render();
+    maybeShowUnseenEvolution();
   }
   boot();
 })();
 </script>
-<!-- 푸드스토리 단독 웹판(PWA) v1.0.0 · 2026-12-26 -->
+<!-- 푸드스토리 단독 웹판(PWA) v1.1.0 · 2026-12-27 -->
 </body>
 </html>
